@@ -422,6 +422,18 @@
         .filter(Boolean);
     }
 
+    function pickBodyFromRow(cols, loreName, title) {
+      // 3列目以降（D列以降）から、伝承名・タイトル・タイムスタンプ以外の最も長いテキストを本文とみなす
+      const candidates = cols
+        .slice(3)
+        .map((c) => (c || "").trim())
+        .filter((val) => val !== "" && val !== loreName.trim() && val !== title.trim());
+
+      if (candidates.length === 0) return "";
+      candidates.sort((a, b) => b.length - a.length);
+      return candidates[0];
+    }
+
     function buildLoreData(storyRows) {
       const cloned = LORE_BASE.map((item) => ({ ...item, stories: [] }));
       const byName = new Map(cloned.map((item) => [item.name.trim(), item]));
@@ -537,20 +549,13 @@
           const allRows = parseCSV(csvText);
           if (allRows.length < 2) return;
 
-          const headers = allRows[0].map((h) => h.trim());
           const rows = allRows.slice(1);
-
-          // ヘッダー名から列位置を自動特定（見つからない場合は従来の列番号でフォールバック）
-          const loreIdx = headers.findIndex((h) => h.includes("伝承"));
-          const titleIdx = headers.findIndex((h) => h.includes("タイトル") || h.includes("題"));
-          const bodyIdx = headers.findIndex((h) => h.includes("本文") || h.includes("内容") || h.includes("話"));
-
           const entries = rows
             .filter((cols) => cols.length >= 2 && cols.some((c) => c.trim() !== ""))
             .map((cols) => {
-              const loreName = (loreIdx >= 0 ? cols[loreIdx] : cols[1]) || "";
-              const title = (titleIdx >= 0 ? cols[titleIdx] : cols[2]) || "";
-              const body = (bodyIdx >= 0 ? cols[bodyIdx] : (cols[3] || cols[cols.length - 1])) || "";
+              const loreName = cols[1] || "";
+              const title = cols[2] || "";
+              const body = pickBodyFromRow(cols, loreName, title);
               return { loreName, title, body };
             });
 
