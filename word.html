@@ -282,7 +282,6 @@
   </div>
 
   <script>
-    // ここにスプレッドシートの「ウェブにパブリッシュ」で発行した .csv のURLを入れる
     const CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vR9WNhBplR1B1RDL0MkU8QDbsTABOQXxApzJxz0YuRLat16YoPtOlLRQlM4pUw1tEeBhlHOamw_cP7b/pub?gid=2003914492&single=true&output=csv";
 
     const LORE_BASE = [
@@ -310,20 +309,20 @@
         description: "雲まで届く背の高い台地に暮らす大火人の降臨・秘祭・神々の記録",
         stories: []
       },
-        {
-        id: "takachiho",
+      {
+        id: "hakusen",
         name: "白泉伝承",
         description: "緋永に伝わる白蛇信仰の記録",
         stories: []
       },
-        {
-        id: "takachiho",
+      {
+        id: "tenchu",
         name: "天誅火人譚",
         description: "怪異に干渉する火人達の記録",
         stories: []
       },
-        {
-        id: "takachiho",
+      {
+        id: "noto",
         name: "能登豪傑物語",
         description: "秋津島を渡り歩いた放浪の民 能登一族の記録",
         stories: []
@@ -440,117 +439,4 @@
     }
 
     function renderNav() {
-      loreNavEl.innerHTML = "";
-      loreData.forEach((lore) => {
-        const li = document.createElement("li");
-        li.className = "lore-nav-item";
-
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "lore-nav-btn" + (lore.id === currentLoreId ? " is-active" : "");
-        setTitleWithRedSecondChar(btn, lore.name);
-        btn.addEventListener("click", () => {
-          currentLoreId = lore.id;
-          renderAll();
-          window.scrollTo({ top: 0, behavior: "smooth" });
-        });
-
-        li.appendChild(btn);
-        loreNavEl.appendChild(li);
-      });
-    }
-
-    function renderLore() {
-      const lore = loreData.find((item) => item.id === currentLoreId) || loreData[0];
-      setTitleWithRedSecondChar(loreTitleEl, lore.name);
-      loreDescEl.textContent = lore.description || "";
-
-      storyListEl.innerHTML = "";
-      storyTocEl.innerHTML = "";
-
-      if (!lore.stories || lore.stories.length === 0) {
-        const p = document.createElement("p");
-        p.className = "empty-message";
-        p.textContent = "この伝承の記録はまだ登録されていません。";
-        storyListEl.appendChild(p);
-
-        const li = document.createElement("li");
-        li.className = "toc-item";
-        li.innerHTML = '<span class="toc-link" style="color: var(--white-dim);">お話なし</span>';
-        storyTocEl.appendChild(li);
-        return;
-      }
-
-      lore.stories.forEach((story, index) => {
-        const anchorId = `story-${lore.id}-${index}`;
-
-        // 右サイド：タイトルだけの目次（2文字目赤染め）
-        const tocLi = document.createElement("li");
-        tocLi.className = "toc-item";
-        const tocLink = document.createElement("a");
-        tocLink.className = "toc-link";
-        tocLink.href = `#${anchorId}`;
-        setTitleWithRedSecondChar(tocLink, story.title);
-        tocLink.addEventListener("click", (e) => {
-          e.preventDefault();
-          const targetEl = document.getElementById(anchorId);
-          if (targetEl) {
-            targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
-          }
-        });
-        storyTocEl.appendChild(tocLi);
-        tocLi.appendChild(tocLink);
-
-        // 中央：お話ブロック
-        const article = document.createElement("article");
-        article.className = "story-entry";
-        article.id = anchorId;
-
-        const h3 = document.createElement("h3");
-        h3.className = "story-title";
-        setTitleWithRedSecondChar(h3, story.title);
-        article.appendChild(h3);
-
-        const bodyDiv = document.createElement("div");
-        bodyDiv.className = "story-body";
-        story.paragraphs.forEach((text) => {
-          const p = document.createElement("p");
-          p.textContent = text;
-          bodyDiv.appendChild(p);
-        });
-        article.appendChild(bodyDiv);
-
-        storyListEl.appendChild(article);
-      });
-    }
-
-    function renderAll() {
-      renderNav();
-      renderLore();
-    }
-
-    renderAll();
-
-    if (CSV_URL) {
-      fetch(CSV_URL)
-        .then((res) => res.text())
-        .then((csvText) => {
-          const rows = parseCSV(csvText).slice(1);
-          const entries = rows
-            .filter((cols) => cols.length >= 3 && cols.some((c) => c.trim() !== ""))
-            .map((cols) => ({
-              loreName: cols[1] || "",
-              title: cols[2] || "",
-              body: cols[5] || cols[cols.length - 1] || ""
-            }));
-
-          loreData = buildLoreData(entries);
-          renderAll();
-        })
-        .catch((err) => {
-          console.error("CSVの読み込みに失敗しました:", err);
-        });
-    }
-  </script>
-</body>
-</html>
+      loreNav
