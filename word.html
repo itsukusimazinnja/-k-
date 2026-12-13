@@ -166,25 +166,6 @@
     letter-spacing: 0.04em;
   }
 
-  .story-figure {
-    margin: 0 0 10px;
-  }
-
-  .story-figure img {
-    display: block;
-    max-width: 100%;
-    height: auto;
-    filter: brightness(0.92) contrast(1.05);
-  }
-
-  .story-caption {
-    margin-top: 3px;
-    font-family: var(--font-gothic);
-    font-size: 0.74rem;
-    color: var(--white-dim);
-    letter-spacing: -0.03em;
-  }
-
   /* 本文：ゴシック体・白・文字がぶつかる勢いの密集感 */
   .story-body {
     font-family: var(--font-gothic);
@@ -308,31 +289,49 @@
       {
         id: "amato",
         name: "天都怪異譚",
-        description: "霧雨巡録社の世界観を貫く怪異と伝承の総記録。各地に残る断片を天都宿禰の視点から編纂する。",
+        description: "天都宿禰によるこの世界の記録。霧雨巡録社に代々伝わる世間から隠され続けた伝承が語られる",
         stories: []
       },
       {
         id: "tose",
         name: "遠世伝承",
-        description: "はるか古い時代、名もなき集落と人ならざるものたちが交わしていたとされる古層の伝承群。",
+        description: "遠い世界の伝承",
         stories: []
       },
       {
         id: "takao",
         name: "高尾伝承",
-        description: "高尾の山懐と麓の集落に語り継がれる土着信仰と怪異の記録。",
+        description: "高尾の山懐と麓の集落に語り継がれる土着信仰と怪異の記録",
         stories: []
       },
       {
         id: "takachiho",
         name: "高千穂伝承",
-        description: "深い峡谷と神話的な気配を残す土地に伝わった降臨・秘祭・怪異の記録。",
+        description: "雲まで届く背の高い台地に暮らす大火人の降臨・秘祭・神々の記録",
+        stories: []
+      },
+        {
+        id: "takachiho",
+        name: "白泉伝承",
+        description: "緋永に伝わる白蛇信仰の記録",
+        stories: []
+      },
+        {
+        id: "takachiho",
+        name: "天誅火人譚",
+        description: "怪異に干渉する火人達の記録",
+        stories: []
+      },
+        {
+        id: "takachiho",
+        name: "能登豪傑物語",
+        description: "秋津島を渡り歩いた放浪の民 能登一族の記録",
         stories: []
       },
       {
         id: "fukakusa",
         name: "深草村伝承",
-        description: "草深い里の路地や塚、古い家並みの陰にひそむ伝承を集めた記録。",
+        description: "月神信仰で名高い真淵人で語り継がれた月の記録",
         stories: []
       }
     ];
@@ -341,15 +340,11 @@
       {
         loreName: "高尾伝承",
         title: "西野の忌巫女",
-        image: "",
-        caption: "",
         body: "高尾山の西野は昔から蛇神信仰で有名じゃった。山の冷えが谷へ落ちる夕暮れ時になると、社殿の鈴が風もないのに鳴るという。\n\nその祭祀を代々担ってきたのが西野の忌巫女であり、村人は畏れと敬意を込めて決してその名を高く呼ばなかった。"
       },
       {
         loreName: "高尾伝承",
         title: "東野の端書",
-        image: "",
-        caption: "",
         body: "西野が蛇の気配を色濃く残すのに対し、尾根を越えた東野には別の静けさがある。\n\n古い帳面の端書には、道標を動かしてはならぬという短い一文だけが残されていた。"
       }
     ];
@@ -423,7 +418,7 @@
     function splitParagraphs(bodyText) {
       return (bodyText || "")
         .replace(/\r\n/g, "\n")
-        .split(/\n\s*\n/)
+        .split(/\n+/)
         .map((p) => p.trim())
         .filter(Boolean);
     }
@@ -437,8 +432,6 @@
         if (!target || !(entry.title || "").trim()) return;
         target.stories.push({
           title: entry.title.trim(),
-          image: (entry.image || "").trim(),
-          caption: (entry.caption || "").trim(),
           paragraphs: splitParagraphs(entry.body)
         });
       });
@@ -518,25 +511,6 @@
         setTitleWithRedSecondChar(h3, story.title);
         article.appendChild(h3);
 
-        if (story.image) {
-          const figure = document.createElement("figure");
-          figure.className = "story-figure";
-
-          const img = document.createElement("img");
-          img.src = story.image;
-          img.alt = story.title;
-          figure.appendChild(img);
-
-          if (story.caption) {
-            const figcaption = document.createElement("figcaption");
-            figcaption.className = "story-caption";
-            figcaption.textContent = story.caption;
-            figure.appendChild(figcaption);
-          }
-
-          article.appendChild(figure);
-        }
-
         const bodyDiv = document.createElement("div");
         bodyDiv.className = "story-body";
         story.paragraphs.forEach((text) => {
@@ -567,9 +541,7 @@
             .map((cols) => ({
               loreName: cols[1] || "",
               title: cols[2] || "",
-              image: cols[3] || "",
-              caption: cols[4] || "",
-              body: cols[5] || ""
+              body: cols[5] || cols[cols.length - 1] || ""
             }));
 
           loreData = buildLoreData(entries);
