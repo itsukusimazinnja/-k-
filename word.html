@@ -6,12 +6,13 @@
 <title>天都怪異譚 - 霧雨巡録社</title>
 <style>
   :root {
-    --bg: #07080a;
-    --panel: #0d0f13;
-    --text: #e2e4e9;
-    --muted: #9399a6;
-    --accent: #a6b8c4;
-    --border: #232730;
+    --bg: #0b0510;          /* ものすごく暗い紫 */
+    --gold-dark: #9e8438;   /* 濃く暗めの黄色（タイトル・見出し） */
+    --gold-body: #8f7732;   /* 濃く暗めの黄色（本文） */
+    --gold-dim: #695623;    /* 控えめな暗黄色（サブテキスト） */
+    --red-dark: #8c1d24;    /* 濃く暗めの赤色（2文字目専用） */
+    --font-mincho: "Hiragino Mincho ProN", "Yu Mincho", "MS PMincho", serif;
+    --font-gothic: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
   }
 
   * {
@@ -25,65 +26,69 @@
   body {
     margin: 0;
     background-color: var(--bg);
-    color: var(--text);
-    font-family: "Hiragino Mincho ProN", "Yu Mincho", "MS PMincho", serif;
-    line-height: 1.9;
+    color: var(--gold-body);
+    font-family: var(--font-gothic);
+    line-height: 1.35;
+    letter-spacing: -0.04em;
   }
 
-  /* 固定トップヘッダー */
+  /* タイトルの2文字目だけ赤くするクラス */
+  .second-char {
+    color: var(--red-dark);
+  }
+
+  /* 固定トップヘッダー（線なし・闇に溶け込む） */
   .site-header {
     position: sticky;
     top: 0;
     z-index: 100;
-    background: rgba(7, 8, 10, 0.94);
-    backdrop-filter: blur(6px);
-    border-bottom: 1px solid var(--border);
-    padding: 18px 24px;
+    background: linear-gradient(to bottom, rgba(11, 5, 16, 0.98) 70%, rgba(11, 5, 16, 0));
+    padding: 18px 20px 24px;
     text-align: center;
   }
 
   .site-title {
     margin: 0;
-    font-size: 2rem;
+    font-family: var(--font-mincho);
+    font-size: 2.1rem;
     font-weight: normal;
-    letter-spacing: 0.18em;
-    color: #ffffff;
+    letter-spacing: 0.12em;
+    color: var(--gold-dark);
   }
 
   .site-subtitle {
     margin: 4px 0 0;
-    font-size: 0.78rem;
-    letter-spacing: 0.08em;
-    color: var(--muted);
+    font-family: var(--font-gothic);
+    font-size: 0.75rem;
+    letter-spacing: -0.02em;
+    color: var(--gold-dim);
   }
 
-  /* 3カラムレイアウト */
+  /* 3カラムレイアウト（枠線・区切りなし） */
   .layout {
     display: grid;
-    grid-template-columns: 210px minmax(0, 1fr) 210px;
-    gap: 28px;
-    max-width: 1280px;
+    grid-template-columns: 190px minmax(0, 1fr) 190px;
+    gap: 32px;
+    max-width: 1220px;
     margin: 0 auto;
-    padding: 28px 20px 80px;
+    padding: 16px 20px 90px;
     align-items: start;
   }
 
   /* 左サイドバー：伝承一覧 */
   .sidebar-left {
     position: sticky;
-    top: 104px;
-    background: var(--panel);
-    border: 1px solid var(--border);
-    padding: 16px;
+    top: 100px;
+    padding: 4px 0;
   }
 
   .sidebar-heading {
-    margin: 0 0 12px;
-    padding-bottom: 8px;
-    border-bottom: 1px solid var(--border);
+    margin: 0 0 8px;
+    font-family: var(--font-mincho);
     font-size: 0.85rem;
-    color: var(--accent);
-    letter-spacing: 0.08em;
+    font-weight: normal;
+    color: var(--gold-dim);
+    letter-spacing: 0.04em;
   }
 
   .lore-nav-list {
@@ -93,102 +98,106 @@
   }
 
   .lore-nav-item + .lore-nav-item {
-    margin-top: 6px;
+    margin-top: 2px;
   }
 
   .lore-nav-btn {
     width: 100%;
     text-align: left;
     background: transparent;
-    border: 1px solid transparent;
-    color: var(--text);
-    font-family: inherit;
-    font-size: 0.95rem;
-    padding: 8px 10px;
+    border: none;
+    color: var(--gold-dark);
+    font-family: var(--font-mincho);
+    font-size: 0.98rem;
+    padding: 4px 2px;
     cursor: pointer;
-    transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+    opacity: 0.68;
+    transition: opacity 0.2s, transform 0.2s;
   }
 
   .lore-nav-btn:hover {
-    background: rgba(166, 184, 196, 0.08);
-    border-color: var(--border);
+    opacity: 1;
   }
 
   .lore-nav-btn.is-active {
-    background: rgba(166, 184, 196, 0.14);
-    border-color: var(--accent);
-    color: #ffffff;
+    opacity: 1;
+    transform: translateX(4px);
   }
 
-  /* メインエリア */
+  /* メインエリア（箱感・線なし） */
   .main-content {
     min-width: 0;
-    background: var(--panel);
-    border: 1px solid var(--border);
-    padding: 32px 36px;
+    padding: 4px 0;
   }
 
   .lore-header {
-    padding-bottom: 20px;
-    margin-bottom: 32px;
-    border-bottom: 1px solid var(--border);
+    margin-bottom: 24px;
   }
 
   .lore-current-title {
     margin: 0;
-    font-size: 1.75rem;
+    font-family: var(--font-mincho);
+    font-size: 1.85rem;
     font-weight: normal;
-    letter-spacing: 0.1em;
-    color: #ffffff;
+    letter-spacing: 0.08em;
+    color: var(--gold-dark);
   }
 
   .lore-current-desc {
-    margin: 8px 0 0;
-    font-size: 0.85rem;
-    color: var(--muted);
-    line-height: 1.75;
+    margin: 4px 0 0;
+    font-family: var(--font-gothic);
+    font-size: 0.82rem;
+    color: var(--gold-dim);
+    line-height: 1.35;
+    letter-spacing: -0.03em;
   }
 
-  /* お話ブロック */
+  /* お話ブロック（区切り線なし・余白でつなぐ） */
   .story-entry {
-    padding: 24px 0;
-    border-bottom: 1px dashed var(--border);
-    scroll-margin-top: 104px;
-  }
-
-  .story-entry:last-child {
-    border-bottom: none;
-    padding-bottom: 0;
+    padding: 16px 0 22px;
+    scroll-margin-top: 100px;
   }
 
   .story-title {
-    margin: 0 0 14px;
-    font-size: 1.25rem;
+    margin: 0 0 8px;
+    font-family: var(--font-mincho);
+    font-size: 1.3rem;
     font-weight: normal;
-    color: var(--accent);
-    letter-spacing: 0.05em;
+    color: var(--gold-dark);
+    letter-spacing: 0.04em;
   }
 
   .story-figure {
-    margin: 0 0 18px;
+    margin: 0 0 10px;
   }
 
   .story-figure img {
     display: block;
     max-width: 100%;
     height: auto;
-    border: 1px solid var(--border);
+    filter: brightness(0.88) contrast(1.06);
   }
 
   .story-caption {
-    margin-top: 6px;
-    font-size: 0.78rem;
-    color: var(--muted);
+    margin-top: 3px;
+    font-family: var(--font-gothic);
+    font-size: 0.74rem;
+    color: var(--gold-dim);
+    letter-spacing: -0.03em;
+  }
+
+  /* 本文：ゴシック体・濃暗黄色・文字がぶつかる勢いの密集感 */
+  .story-body {
+    font-family: var(--font-gothic);
+    color: var(--gold-body);
+    font-size: 0.94rem;
+    line-height: 1.28;
+    letter-spacing: -0.065em;
+    word-break: break-all;
   }
 
   .story-body p {
-    margin: 0 0 1em;
-    font-size: 0.98rem;
+    margin: 0 0 0.45em;
     text-align: justify;
   }
 
@@ -197,17 +206,15 @@
   }
 
   .empty-message {
-    color: var(--muted);
-    font-size: 0.92rem;
+    color: var(--gold-dim);
+    font-size: 0.88rem;
   }
 
   /* 右サイドバー：お話タイトル一覧 */
   .sidebar-right {
     position: sticky;
-    top: 104px;
-    background: var(--panel);
-    border: 1px solid var(--border);
-    padding: 16px;
+    top: 100px;
+    padding: 4px 0;
   }
 
   .toc-list {
@@ -217,29 +224,29 @@
   }
 
   .toc-item + .toc-item {
-    margin-top: 8px;
+    margin-top: 4px;
   }
 
   .toc-link {
     display: block;
-    color: var(--text);
+    font-family: var(--font-mincho);
+    color: var(--gold-dark);
     text-decoration: none;
     font-size: 0.88rem;
-    line-height: 1.5;
-    padding: 4px 6px;
-    border-left: 2px solid transparent;
-    transition: color 0.2s, border-color 0.2s;
+    line-height: 1.3;
+    padding: 2px 0;
+    opacity: 0.75;
+    transition: opacity 0.2s;
   }
 
   .toc-link:hover {
-    color: #ffffff;
-    border-left-color: var(--accent);
+    opacity: 1;
   }
 
   @media (max-width: 980px) {
     .layout {
       grid-template-columns: 1fr;
-      gap: 18px;
+      gap: 16px;
     }
 
     .sidebar-left,
@@ -250,7 +257,7 @@
     .lore-nav-list {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 6px 14px;
     }
 
     .lore-nav-item + .lore-nav-item {
@@ -259,11 +266,7 @@
 
     .lore-nav-btn {
       width: auto;
-      padding: 6px 12px;
-    }
-
-    .main-content {
-      padding: 22px 18px;
+      padding: 2px 0;
     }
   }
 </style>
@@ -271,14 +274,14 @@
 <body>
 
   <header class="site-header">
-    <h1 class="site-title">天都怪異譚</h1>
+    <h1 class="site-title" id="siteTitle">天都怪異譚</h1>
     <p class="site-subtitle">天都宿禰による霧雨巡録社の世界の記録</p>
   </header>
 
   <div class="layout">
     <!-- 左サイド：伝承切り替え -->
     <aside class="sidebar-left" aria-label="伝承一覧">
-      <h2 class="sidebar-heading">伝承一覧</h2>
+      <h2 class="sidebar-heading" data-dye="true">伝承一覧</h2>
       <ul id="loreNav" class="lore-nav-list"></ul>
     </aside>
 
@@ -293,16 +296,15 @@
 
     <!-- 右サイド：現在表示中のお話タイトル一覧 -->
     <aside class="sidebar-right" aria-label="お話タイトル一覧">
-      <h2 class="sidebar-heading">お話一覧</h2>
+      <h2 class="sidebar-heading" data-dye="true">お話一覧</h2>
       <ul id="storyToc" class="toc-list"></ul>
     </aside>
   </div>
 
   <script>
     // ここにスプレッドシートの「ウェブにパブリッシュ」で発行した .csv のURLを入れる
-    const CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vR9WNhBplR1B1RDL0MkU8QDbsTABOQXxApzJxz0YuRLat16YoPtOlLRQlM4pUw1tEeBhlHOamw_cP7b/pub?gid=2003914492&single=true&output=csv";
+    const CSV_URL = "";
 
-    // 各伝承の基本情報（名前・説明文）
     const LORE_BASE = [
       {
         id: "amato",
@@ -336,7 +338,6 @@
       }
     ];
 
-    // CSV_URL 未設定時のサンプルデータ
     const SAMPLE_STORIES = [
       {
         loreName: "高尾伝承",
@@ -363,7 +364,28 @@
     const storyListEl = document.getElementById("storyList");
     const storyTocEl = document.getElementById("storyToc");
 
-    // 改行や引用符を含むCSVを配列に変換する関数
+    // 任意の要素の「2文字目」だけを濃く暗めの赤色に染める関数
+    function setTitleWithRedSecondChar(element, text) {
+      element.textContent = "";
+      const chars = Array.from(text || "");
+      chars.forEach((ch, idx) => {
+        if (idx === 1) {
+          const span = document.createElement("span");
+          span.className = "second-char";
+          span.textContent = ch;
+          element.appendChild(span);
+        } else {
+          element.appendChild(document.createTextNode(ch));
+        }
+      });
+    }
+
+    // 固定タイトルや見出しの2文字目を染める
+    setTitleWithRedSecondChar(document.getElementById("siteTitle"), "天都怪異譚");
+    document.querySelectorAll('[data-dye="true"]').forEach((el) => {
+      setTitleWithRedSecondChar(el, el.textContent);
+    });
+
     function parseCSV(text) {
       const rows = [];
       let row = [];
@@ -434,7 +456,7 @@
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "lore-nav-btn" + (lore.id === currentLoreId ? " is-active" : "");
-        btn.textContent = lore.name;
+        setTitleWithRedSecondChar(btn, lore.name);
         btn.addEventListener("click", () => {
           currentLoreId = lore.id;
           renderAll();
@@ -448,7 +470,7 @@
 
     function renderLore() {
       const lore = loreData.find((item) => item.id === currentLoreId) || loreData[0];
-      loreTitleEl.textContent = lore.name;
+      setTitleWithRedSecondChar(loreTitleEl, lore.name);
       loreDescEl.textContent = lore.description || "";
 
       storyListEl.innerHTML = "";
@@ -462,7 +484,7 @@
 
         const li = document.createElement("li");
         li.className = "toc-item";
-        li.innerHTML = '<span class="toc-link" style="color: var(--muted);">お話なし</span>';
+        li.innerHTML = '<span class="toc-link" style="color: var(--gold-dim);">お話なし</span>';
         storyTocEl.appendChild(li);
         return;
       }
@@ -470,13 +492,13 @@
       lore.stories.forEach((story, index) => {
         const anchorId = `story-${lore.id}-${index}`;
 
-        // 右サイド：タイトルだけの目次
+        // 右サイド：タイトルだけの目次（2文字目赤染め）
         const tocLi = document.createElement("li");
         tocLi.className = "toc-item";
         const tocLink = document.createElement("a");
         tocLink.className = "toc-link";
         tocLink.href = `#${anchorId}`;
-        tocLink.textContent = story.title;
+        setTitleWithRedSecondChar(tocLink, story.title);
         tocLink.addEventListener("click", (e) => {
           e.preventDefault();
           const targetEl = document.getElementById(anchorId);
@@ -494,7 +516,7 @@
 
         const h3 = document.createElement("h3");
         h3.className = "story-title";
-        h3.textContent = story.title;
+        setTitleWithRedSecondChar(h3, story.title);
         article.appendChild(h3);
 
         if (story.image) {
@@ -540,11 +562,10 @@
       fetch(CSV_URL)
         .then((res) => res.text())
         .then((csvText) => {
-          const rows = parseCSV(csvText).slice(1); // 1行目（タイムスタンプ等の見出し）を除外
+          const rows = parseCSV(csvText).slice(1);
           const entries = rows
             .filter((cols) => cols.length >= 3 && cols.some((c) => c.trim() !== ""))
             .map((cols) => ({
-              // A列(0): タイムスタンプ, B列(1): 伝承, C列(2): お話タイトル, D列(3): 画像, E列(4): キャプション, F列(5): 本文
               loreName: cols[1] || "",
               title: cols[2] || "",
               image: cols[3] || "",
