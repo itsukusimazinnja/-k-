@@ -439,4 +439,128 @@
     }
 
     function renderNav() {
-      loreNav
+      loreNavEl.innerHTML = "";
+      loreData.forEach((lore) => {
+        const li = document.createElement("li");
+        li.className = "lore-nav-item";
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "lore-nav-btn" + (lore.id === currentLoreId ? " is-active" : "");
+        setTitleWithRedSecondChar(btn, lore.name);
+        btn.addEventListener("click", () => {
+          currentLoreId = lore.id;
+          renderAll();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+
+        li.appendChild(btn);
+        loreNavEl.appendChild(li);
+      });
+    }
+
+    function renderLore() {
+      const lore = loreData.find((item) => item.id === currentLoreId) || loreData[0];
+      setTitleWithRedSecondChar(loreTitleEl, lore.name);
+      loreDescEl.textContent = lore.description || "";
+
+      storyListEl.innerHTML = "";
+      storyTocEl.innerHTML = "";
+
+      if (!lore.stories || lore.stories.length === 0) {
+        const p = document.createElement("p");
+        p.className = "empty-message";
+        p.textContent = "この伝承の記録はまだ登録されていません。";
+        storyListEl.appendChild(p);
+
+        const li = document.createElement("li");
+        li.className = "toc-item";
+        li.innerHTML = '<span class="toc-link" style="color: var(--white-dim);">お話なし</span>';
+        storyTocEl.appendChild(li);
+        return;
+      }
+
+      lore.stories.forEach((story, index) => {
+        const anchorId = `story-${lore.id}-${index}`;
+
+        // 右サイド：タイトルだけの目次（2文字目赤染め）
+        const tocLi = document.createElement("li");
+        tocLi.className = "toc-item";
+        const tocLink = document.createElement("a");
+        tocLink.className = "toc-link";
+        tocLink.href = `#${anchorId}`;
+        setTitleWithRedSecondChar(tocLink, story.title);
+        tocLink.addEventListener("click", (e) => {
+          e.preventDefault();
+          const targetEl = document.getElementById(anchorId);
+          if (targetEl) {
+            targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        });
+        storyTocEl.appendChild(tocLi);
+        tocLi.appendChild(tocLink);
+
+        // 中央：お話ブロック
+        const article = document.createElement("article");
+        article.className = "story-entry";
+        article.id = anchorId;
+
+        const h3 = document.createElement("h3");
+        h3.className = "story-title";
+        setTitleWithRedSecondChar(h3, story.title);
+        article.appendChild(h3);
+
+        const bodyDiv = document.createElement("div");
+        bodyDiv.className = "story-body";
+        story.paragraphs.forEach((text) => {
+          const p = document.createElement("p");
+          p.textContent = text;
+          bodyDiv.appendChild(p);
+        });
+        article.appendChild(bodyDiv);
+
+        storyListEl.appendChild(article);
+      });
+    }
+
+    function renderAll() {
+      renderNav();
+      renderLore();
+    }
+
+    renderAll();
+
+    if (CSV_URL) {
+      fetch(CSV_URL)
+        .then((res) => res.text())
+        .then((csvText) => {
+          const allRows = parseCSV(csvText);
+          if (allRows.length < 2) return;
+
+          const headers = allRows[0].map((h) => h.trim());
+          const rows = allRows.slice(1);
+
+          // ヘッダー名から列位置を自動特定（見つからない場合は従来の列番号でフォールバック）
+          const loreIdx = headers.findIndex((h) => h.includes("伝承"));
+          const titleIdx = headers.findIndex((h) => h.includes("タイトル") || h.includes("題"));
+          const bodyIdx = headers.findIndex((h) => h.includes("本文") || h.includes("内容") || h.includes("話"));
+
+          const entries = rows
+            .filter((cols) => cols.length >= 2 && cols.some((c) => c.trim() !== ""))
+            .map((cols) => {
+              const loreName = (loreIdx >= 0 ? cols[loreIdx] : cols[1]) || "";
+              const title = (titleIdx >= 0 ? cols[titleIdx] : cols[2]) || "";
+              const body = (bodyIdx >= 0 ? cols[bodyIdx] : (cols[3] || cols[cols.length - 1])) || "";
+              return { loreName, title, body };
+            });
+
+          loreData = buildLoreData(entries);
+          renderAll();
+        })
+        .catch((err) => {
+          console.error("CSVの読み込みに失敗しました:", err);
+        });
+    }
+  </script>
+</body>
+</html>
